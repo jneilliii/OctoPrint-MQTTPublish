@@ -79,18 +79,10 @@ $(function() {
         };
 
 		self.sendMQTTmessage = function(data) {
-            $.ajax({
-                url: API_BASEURL + "plugin/mqttpublish",
-                type: "POST",
-                dataType: "json",
-                data: JSON.stringify({
-                    command: "publishcommand",
-					topic: data.topic(),
-					publishcommand: data.publishcommand(),
-                    retained: data.retained(),
-                }),
-                contentType: "application/json; charset=UTF-8"
-            }).done(function(){$("#mqttpublish_confirm").modal("hide");});
+            OctoPrint.simpleApiCommand("mqttpublish", "publishcommand", {
+                topic: data.topic(),
+                publishcommand: data.publishcommand(),
+                retained: data.retained()}).done(function(){$("#mqttpublish_confirm").modal("hide");});
 		};
 
 		self.cancelClick = function(data) {

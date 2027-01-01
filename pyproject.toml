@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "OctoPrint-MQTTPublish"
-version = "0.8.3"
+version = "0.8.4"
 description = "Plugin to send MQTT command from button in navbar."
 authors = [
     { name = "jneilliii", email = "jneilliii+github@gmail.com" },
